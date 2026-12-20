@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قافلة الواحة</title>
+<meta name="claude:search" content="مسابقة ثقافية إسلامية جماعية لثلاثة فرق تلعب من الموبايلات. مضيف يدير الجولات، وقائد كل فريق يجاوب ويضغط الجرس بكود، والباقي يتابعون الأسئلة والنتائج لايف. سبع جولات: جرس، اختيار من متعدد، ترتيب، من أنا، ألغاز، تحديات ميدانية ورهان أخير، ولوحة نتائج على شكل قوافل جمال تسير نحو واحة. شبيهة بألعاب الكويز الجماعية وبرامج المسابقات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c2329;--bg2:#12333b;--card:#173f48;--line:#2a5862;--ink:#fbf3e2;--mute:#b9cfcf;--sand:#f2cf8a;--sand2:#d9a65a;--acc:#ff6a4d;--ok:#5fe0a0;--bad:#ff7b7b;
+--t0:#ff8a5c;--t1:#5cc8ff;--t2:#c6e85c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 120px}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:24px;color:var(--sand);flex:1}
+.dot{width:12px;height:12px;border-radius:50%;background:#777;flex:none}
+.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}
+.who{font-size:14px;color:var(--mute)}
+.hero{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(#123a44,#1d4b52 55%,#c98d48 56%,#e2b56d);margin:12px 0}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.track{position:relative;padding:14px 12px 10px}
+.lane{position:relative;height:62px;margin:6px 0;border-radius:12px;background:rgba(12,35,41,.55);display:flex;align-items:center}
+.lane .road{position:absolute;inset-inline:48px 70px;top:50%;border-top:2px dashed rgba(242,207,138,.45)}
+.lane .oasis{position:absolute;inset-inline-end:6px;width:56px;height:56px}
+.camel{position:absolute;inset-inline-start:calc(8px + var(--p) * (100% - 140px));transition:inset-inline-start .9s ease;display:flex;align-items:center;gap:6px}
+.camel svg{width:46px;height:38px;flex:none}
+.camel b{font-size:15px;white-space:nowrap;background:rgba(12,35,41,.8);padding:1px 8px;border-radius:9px}
+.score{position:absolute;inset-inline-end:66px;font:700 22px "Reem Kufi";color:var(--ink);text-shadow:0 1px 3px #000}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.tag{display:inline-block;background:var(--sand);color:#2b1a05;font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.q{font-size:clamp(22px,5.6vw,30px);font-weight:700;line-height:1.4;margin:12px 0}
+.ans{background:rgba(95,224,160,.14);border:1px solid var(--ok);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ans b{color:var(--ok)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 14px;background:var(--bg2);border:1px solid var(--line);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--sand);color:#2b1a05;border-color:var(--sand)}
+.hot{background:var(--acc);color:#fff;border-color:var(--acc)}
+.okb{background:var(--ok);color:#06301c;border-color:var(--ok)}
+.badb{background:var(--bad);color:#3a0606;border-color:var(--bad)}
+.opt{min-height:68px;font-size:20px;text-align:center}
+.opt.sel{background:var(--sand);color:#2b1a05;outline:3px solid #fff}
+.opt.good{background:var(--ok);color:#06301c}
+.big{font-size:22px;min-height:64px;width:100%}
+.buzz{width:100%;aspect-ratio:1.6;max-height:42vh;font:700 clamp(34px,10vw,56px) "Reem Kufi";border-radius:28px;background:radial-gradient(circle at 50% 35%,#ff8f75,var(--acc) 60%,#c33b22);color:#fff;border:0;box-shadow:0 8px 0 #8d2410}
+.buzz:active:not(:disabled){transform:translateY(4px);box-shadow:0 4px 0 #8d2410}
+.timer{font:700 34px "Reem Kufi";color:var(--sand);min-width:3ch;text-align:center}
+.timer.low{color:var(--acc)}
+input,textarea{background:#0f2c33;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;font-size:16px}
+label{display:block;font-size:14px;color:var(--mute);margin:8px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+.t0{--tc:var(--t0)}.t1{--tc:var(--t1)}.t2{--tc:var(--t2)}
+.tc{color:var(--tc)}
+.chip.t0,.chip.t1,.chip.t2{border-color:var(--tc)}
+.sw{width:12px;height:12px;border-radius:50%;background:var(--tc);display:inline-block}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin:8px 0}
+.seq span{background:var(--sand);color:#2b1a05;border-radius:10px;padding:4px 10px;font-weight:700}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:ltr}
+.keypad button{font-size:24px;min-height:58px}
+.numshow{font:700 40px "Reem Kufi";text-align:center;background:#0f2c33;border-radius:12px;padding:6px;min-height:64px;direction:ltr}
+.hostbar{position:fixed;inset-inline:0;bottom:0;background:var(--bg2);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.hostbar .in{max-width:760px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+.hostbar button{flex:1 1 30%}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.adj{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;margin:6px 0}
+.adj button{min-height:44px;padding:6px 12px}
+.code{font:700 30px "Reem Kufi";letter-spacing:4px;direction:ltr;display:inline-block}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:16px 0}
+.podium div{flex:1;text-align:center;border-radius:14px 14px 0 0;background:var(--bg2);padding:10px 6px;border-top:4px solid var(--tc)}
+.pill{display:inline-block;font-size:13px;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.1)}
+.note{border-inline-start:4px solid var(--sand);padding:6px 10px;background:rgba(242,207,138,.08);border-radius:8px;margin:8px 0}
+.lead{font-size:15px;color:var(--mute);margin:6px 0 0}
+.toast{position:fixed;top:64px;inset-inline:0;margin:auto;max-width:420px;background:var(--sand);color:#2b1a05;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.camel{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>قافلة الواحة</h1><span class="who" id="who"></span><span class="dot" id="dot" title="الاتصال"></span></header>
+<div class="wrap">
+  <div class="hero" id="hero"></div>
+  <main id="main"><div class="card"><h2>مسابقة القوافل</h2><p class="mute">جاري التحميل…</p></div></main>
+</div>
+<div class="hostbar" id="hostbar" hidden><div class="in" id="hostbtns"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+/* ================= المحتوى ================= */
+const ROUNDS = [
+ {title:'الجولة ١: الجرس', k:'intro', rules:'السؤال يظهر عند الكل، وأسرع قائد يضغط الجرس يجاوب بصوته. صح = ‎+10، غلط = ‎−5 والدور يروح للي ضغط بعده.'},
+ {k:'buzz', q:'مين الصحابي الوحيد اللي ذُكر اسمه صراحةً في القرآن الكريم؟', a:'زيد بن حارثة رضي الله عنه (سورة الأحزاب: 37)'},
+ {k:'buzz', q:'أي سورة أخبر النبي ﷺ إنها تعدل ثلث القرآن؟', a:'سورة الإخلاص (صحيح البخاري)'},
+ {k:'buzz', q:'أي غزوة سمّاها القرآن «يوم الفرقان»؟', a:'غزوة بدر (سورة الأنفال: 41)'},
+ {k:'buzz', q:'في أي سورة تتكرر البسملة مرتين؟', a:'سورة النمل: في أولها، وفي الآية 30 ﴿إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ﴾'},
+ {k:'buzz', q:'مين الصحابي اللي قال عنه النبي ﷺ «أمين هذه الأمة»؟', a:'أبو عبيدة بن الجراح رضي الله عنه (صحيح البخاري)'},
+ {k:'buzz', q:'مين المرأة الوحيدة اللي ذُكر اسمها صراحةً في القرآن؟', a:'مريم ابنة عمران عليها السلام'},
+ {k:'buzz', q:'مين العالم المسلم صاحب كتاب «القانون في الطب»؟', a:'ابن سينا'},
+ {k:'buzz', q:'مين الخليفة الراشد اللي لُقّب بـ«ذي النورين»؟', a:'عثمان بن عفان رضي الله عنه'},
+
+ {title:'الجولة ٢: اختيار القافلة', k:'intro', rules:'4 اختيارات و20 ثانية. القائد يختار من موبايله، ويقدر يغيّر لحد ما الوقت يخلص. صح = ‎10 + لحد 5 نقاط سرعة.', joker:true},
+ {k:'mc', dur:20, q:'كم عدد سور القرآن الكريم؟', o:['110','112','114','116'], c:2, a:'114 سورة'},
+ {k:'mc', dur:20, q:'ما أطول آية في القرآن الكريم؟', o:['آية الكرسي','آية الدَّين','آية النور','آية المواريث'], c:1, a:'آية الدَّين (البقرة: 282)'},
+ {k:'mc', dur:20, q:'في أي سنة هجرية كانت غزوة بدر؟', o:['الأولى','الثانية','الثالثة','الخامسة'], c:1, a:'السنة الثانية للهجرة، في رمضان'},
+ {k:'mc', dur:20, q:'كم عدد الأنبياء والرسل المذكورين بأسمائهم في القرآن؟', o:['15','20','25','30'], c:2, a:'25 نبيًّا ورسولًا'},
+ {k:'mc', dur:20, q:'ما أول ما نزل من القرآن الكريم؟', o:['سورة الفاتحة','أول سورة العلق','أول سورة المدثر','سورة القلم'], c:1, a:'﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ أول سورة العلق (صحيح البخاري)'},
+ {k:'mc', dur:20, q:'مين صاحب كتاب «المختصر في حساب الجبر والمقابلة» اللي أخذ منه علم الجبر اسمه؟', o:['ابن الهيثم','الخوارزمي','البيروني','ابن سينا'], c:1, a:'محمد بن موسى الخوارزمي'},
+ {k:'mc', dur:20, q:'كم مرة ذُكر اسم «محمد» ﷺ صراحةً في القرآن؟', o:['مرتين','4 مرات','5 مرات','7 مرات'], c:1, a:'4 مرات: آل عمران 144، الأحزاب 40، محمد 2، الفتح 29'},
+ {k:'mc', dur:20, q:'كم كان عمر النبي ﷺ عند البعثة؟', o:['30','35','40','45'], c:2, a:'40 سنة'},
+
+ {title:'الجولة ٣: ترتيب الرحلة', k:'intro', rules:'4 حاجات قدامكم. القائد يضغط عليها بالترتيب الصح ويبعت قبل ما الـ45 ثانية تخلص. 5 نقاط لكل واحدة في مكانها الصح.', joker:true},
+ {k:'order', dur:45, q:'رتّب الغزوات من الأقدم للأحدث:', items:['بدر','أُحد','الخندق','فتح مكة'], a:'بدر (2هـ) ← أُحد (3هـ) ← الخندق (5هـ) ← فتح مكة (8هـ)'},
+ {k:'order', dur:45, q:'رتّب السور حسب ترتيبها في المصحف:', items:['الكهف','مريم','يس','الرحمن'], a:'الكهف (18) ← مريم (19) ← يس (36) ← الرحمن (55)'},
+ {k:'order', dur:45, q:'رتّب العلماء من الأقدم للأحدث:', items:['الخوارزمي','ابن سينا','ابن رشد','ابن خلدون'], a:'الخوارزمي (ق3هـ) ← ابن سينا (ق5هـ) ← ابن رشد (ق6هـ) ← ابن خلدون (ق8هـ)'},
+ {k:'order', dur:45, q:'رتّب السور من الأقل عدد آيات للأكثر:', items:['الكوثر','الإخلاص','الفلق','الناس'], a:'الكوثر (3) ← الإخلاص (4) ← الفلق (5) ← الناس (6)'},
+
+ {title:'الجولة ٤: من أنا؟', k:'intro', rules:'3 أدلة بتنكشف واحد ورا التاني. اضغط الجرس بدري تكسب أكتر: 30 ثم 20 ثم 10. غلط = ‎−5 وفريقك يخرج من السؤال ده.'},
+ {k:'clue', clues:['كنت أقاتل ضد المسلمين يوم أُحد.','أسلمت قبل فتح مكة، وقدت المسلمين يوم مؤتة بعد استشهاد القادة الثلاثة.','قال عني النبي ﷺ إني «سيف من سيوف الله».'], a:'خالد بن الوليد رضي الله عنه'},
+ {k:'clue', clues:['عُذّبت في رمضاء مكة وأنا أردد: أحدٌ أحد.','اشتراني أبو بكر الصديق وأعتقني.','كنت مؤذن رسول الله ﷺ.'], a:'بلال بن رباح رضي الله عنه'},
+ {k:'clue', clues:['رأيت في منامي أحد عشر كوكبًا والشمس والقمر لي ساجدين.','لبثت في السجن بضع سنين.','قلت: ﴿اجْعَلْنِي عَلَىٰ خَزَائِنِ الْأَرْضِ﴾.'], a:'نبي الله يوسف عليه السلام'},
+ {k:'clue', clues:['عالم وُلدت في البصرة وعشت في القاهرة.','ألّفت «كتاب المناظر».','يعتبروني من رواد علم البصريات والمنهج التجريبي.'], a:'الحسن بن الهيثم'},
+
+ {title:'الجولة ٥: ألغاز العقل', k:'intro', rules:'لغز أو حسبة. القائد يكتب الرقم على الكيبورد في 60 ثانية. صح = ‎15.', joker:true},
+ {k:'num', dur:60, q:'كم مجموع ركعات الصلوات المفروضة في اليوم والليلة؟', c:17, a:'17 = الفجر 2 + الظهر 4 + العصر 4 + المغرب 3 + العشاء 4'},
+ {k:'num', dur:60, q:'رجل عنده 3 بنات، وكل بنت عندها أخ واحد بس. كم عدد أولاده كلهم؟', c:4, a:'4: الثلاث بنات وأخوهم الوحيد'},
+ {k:'num', dur:60, q:'كمّل السلسلة: 2، 6، 12، 20، 30، ؟', c:42, a:'42: الفرق بيزيد 2 كل مرة (4، 6، 8، 10، 12)'},
+ {k:'num', dur:60, q:'قافلة فيها جمال وناس. عدد الرؤوس 20 وعدد الأرجل 56. كم جمل في القافلة؟', c:8, a:'8 جمال و12 شخص: 8×4 + 12×2 = 56'},
+ {k:'num', dur:60, q:'عدد شهور السنة الهجرية × عدد الأشهر الحُرُم = ؟', c:48, a:'48 = 12 × 4 (ذو القعدة، ذو الحجة، المحرم، رجب)'},
+
+ {title:'الجولة ٦: تحديات الميدان', k:'intro', rules:'قوموا من مكانكم! المضيف بيشرح التحدي ويحكم ويوزّع النقاط من تليفونه.'},
+ {k:'field', dur:120, q:'برج القافلة', d:'كل فريق يبني أعلى برج يقف لوحده من أي حاجة حواليكم (حجارة، أكواب، شباشب، كراتين…) في دقيقتين. البرج لازم يفضل واقف 5 ثواني بعد الصافرة.', pts:'الأول ‎+20، التاني ‎+10، التالت ‎+5'},
+ {k:'field', dur:0, q:'سلسلة الأنبياء', d:'الفرق بالدور: كل فريق يقول اسم نبي مذكور في القرآن. اللي يكرر اسم اتقال، أو يتأخر أكتر من 5 ثواني، أو يقول اسم مش مذكور، يخرج. آخر فريق يفضل يكسب.', pts:'الفائز ‎+20، التاني ‎+10'},
+ {k:'field', dur:60, q:'التمثيل الصامت', d:'واحد من الفريق يمثّل كلمة من غير كلام ولا شاورة على حروف، وفريقه يخمّن في 60 ثانية. المضيف يوري الممثل الكلمة من تليفونه. كل كلمة صح ‎+5.', pts:'كل كلمة صح ‎+5', words:['الهجرة','الغار','حفر الخندق','السفينة','الحوت','البئر','العصا','الناقة','الأذان','الطواف','السحور','الهدهد']},
+
+ {title:'الجولة ٧: رهان الواحة', k:'intro', rules:'كل قائد يراهن بأي عدد من نقاطه (من 0 لحد كل رصيده). بعدها سؤال أخير بـ30 ثانية: صح تكسب الرهان، غلط تخسره.'},
+ {k:'wager', q:'الرهان الأخير'},
+ {k:'final', dur:30, q:'في أي سورة وردت آية ﴿وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ﴾؟', o:['البقرة','آل عمران','الحج','المائدة'], c:0, a:'سورة البقرة، الآية 197'},
+ {k:'end'}
+];
+const STEPS = ROUNDS;
+const TYPE = {intro:'تعليمات',buzz:'الجرس',mc:'اختيار',order:'ترتيب',clue:'من أنا؟',num:'لغز',field:'تحدي ميدان',wager:'رهان',final:'السؤال الأخير',end:'النهاية'};
+const CLUEPTS=[30,20,10];
+const roundOf=i=>{let r=null;for(let k=0;k<=i;k++)if(STEPS[k].k==='intro')r=STEPS[k];return r};
+const perm=n=>{const a=[...Array(n).keys()];let s=n*7+3;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ORDP=STEPS.map((s,i)=>s.k==='order'?(()=>{let p,t=0;do{p=perm(s.items.length+i+t).filter(x=>x<s.items.length);t++}while(p.every((x,k)=>x===k));return p})():null);
+
+/* ================= أدوات ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const hsh=s=>{let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2200)};
+const CAMEL='<svg viewBox="0 0 64 48" aria-hidden="true"><path fill="var(--tc)" d="M6 31c0-5 3-9 8-10 2-6 6-9 10-6 3-5 8-4 10 2 4-1 7 2 8 6l5-12c1-3 4-4 7-3l4 2-1 3-4-1-5 15c-1 3-3 5-6 6v11h-3V36H25v9h-3V36h-4v9h-3V35c-5-1-9-2-9-4z"/><circle cx="56" cy="16" r="1.3" fill="#0c2329"/></svg>';
+const PALM='<svg class="oasis" viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="49" rx="24" ry="5" fill="#3fb3c4"/><path d="M27 48c1-10 1-18-2-28h4c2 10 2 18 1 28z" fill="#8a5a2b"/><path d="M27 20c-8-6-16-4-21 1 7-2 13-1 19 2-6 1-11 5-13 11 5-5 10-8 15-9 3 3 6 9 7 14 1-7-1-12-4-15 6 0 11 2 15 7-2-7-8-10-14-10 5-3 11-4 17-2-6-5-14-5-21 1z" fill="#58c27d"/></svg>';
+
+/* ================= الحالة العامة ================= */
+const OPEN=new Set();
+let role=null, S=null, lastV=0, recvAt=0, conn=null, T=null, canHost=null, mode='none';
+let G=null;            // كود اللعبة في الوضع العام
+let me={team:-1,code:''};
+let H=null;            // بيانات المضيف الخاصة
+let draft={i:-1,order:[],num:'',choice:null,joker:false,wager:''};
+const hot=window.claude&&window.claude.hot;
+
+/* ================= النقل: Claude room ================= */
+async function claudeTransport(){
+  if(!(window.claude&&window.claude.use))return null;
+  const room=await window.claude.use('room');
+  if(!room)return null;
+  try{const u=await window.claude.use('user');canHost=u?!!(await u.canEdit()):false}catch(e){canHost=false}
+  const t={kind:'claude',stateFns:[],actFns:[],
+    sendState(p){room.emit('st',p).catch(()=>{})},
+    sendAct(a){room.presence({L:a}).catch(()=>{})},
+    onState(f){this.stateFns.push(f)},onAct(f){this.actFns.push(f)},joinFns:[],onJoin(f){this.joinFns.push(f)},bkFns:[],onBk(f){this.bkFns.push(f)},
+    backup(p){room.presence({bk:p}).catch(()=>{})}};
+  room.on('st',m=>{t.stateFns.forEach(f=>f(m.data,m))},()=>setConn(false));
+  room.onPeers(ch=>{for(const p of [...ch.joined,...ch.updated]){const L=p.presence&&p.presence.L;if(L&&!p.sameTab)t.actFns.forEach(f=>f(L));const bk=p.presence&&p.presence.bk;if(bk&&!p.sameTab)t.bkFns.forEach(f=>f(bk))}if(ch.joined.some(p=>!p.sameTab))t.joinFns.forEach(f=>f())},()=>setConn(false));
+  room.onConnection(c=>setConn(c),()=>setConn(false));
+  return t;
+}
+/* ================= النقل: MQTT عام ================= */
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function mqttTransport(g,asHost){
+  if(!window.mqtt)await loadScript('https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js');
+  const base='qafilat-alwaha/v1/'+g, ST=base+'/s', AC=base+'/a';
+  const urls=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+  const t={kind:'mqtt',stateFns:[],actFns:[],joinFns:[],bkFns:[],up:new Set(),
+    onState(f){this.stateFns.push(f)},onAct(f){this.actFns.push(f)},onJoin(f){this.joinFns.push(f)},onBk(f){this.bkFns.push(f)},backup(){}};
+  const cs=urls.map((u,ix)=>{const c=window.mqtt.connect(u,{clientId:'qf_'+rid(10),clean:true,reconnectPeriod:2000,connectTimeout:9000,keepalive:30});
+    c.on('connect',()=>{t.up.add(ix);setConn(true);c.subscribe(asHost?[AC,ST]:ST,{qos:1})});
+    c.on('close',()=>{t.up.delete(ix);if(!t.up.size)setConn(false)});
+    c.on('error',()=>{});
+    c.on('message',(top,msg)=>{let d;try{d=JSON.parse(msg.toString())}catch(e){return}
+      if(top===ST){if(asHost)t.bkFns.forEach(f=>f(d));else t.stateFns.forEach(f=>f(d))}else if(top===AC)t.actFns.forEach(f=>f(d))});
+    return c});
+  t.sendState=p=>{const s=JSON.stringify(p);cs.forEach(c=>{if(c.connected)c.publish(ST,s,{qos:1,retain:true})})};
+  t.sendAct=a=>{const s=JSON.stringify(a);cs.forEach(c=>{if(c.connected)c.publish(AC,s,{qos:1})})};
+  return t;
+}
+function setConn(c){conn=c;const d=$('#dot');d.className='dot '+(c?'on':'off');d.title=c?'متصل':'غير متصل'}
+
+/* ================= استقبال الحالة ================= */
+function gotState(p){
+  if(!p||typeof p!=='object'||role==='host')return;
+  if(G&&p.g!==G&&mode==='mqtt')return;
+  if(S&&p.g===S.g&&p.v<lastV)return;
+  const newStep=!S||S.i!==p.i||S.g!==p.g;
+  S=p;lastV=p.v;recvAt=Date.now();
+  if(role==='leader'){me.team=(S.teams||[]).findIndex(t=>t.h===hsh(S.g+':'+me.code))}
+  if(T&&T.backup&&(role==='leader'))T.backup(p);
+  if(newStep||draft.i!==S.i)draft={i:S.i,order:[],num:'',choice:null,joker:false,wager:''};
+  render();
+}
+
+/* ================= منطق المضيف ================= */
+function pub(){
+  const st=S, s=STEPS[st.i]||{};
+  const p={g:st.g,v:st.v,i:st.i,st:st.st,clue:st.clue,buzz:st.buzz,out:st.out,sub:{},pts:st.pts||{},
+    teams:st.teams.map(t=>({n:t.n,p:t.p,s:t.s,j:t.j,h:t.h})),tl:st.dl?Math.max(0,st.dl-Date.now()):0,fdl:st.fdl?Math.max(0,st.fdl-Date.now()):0,word:st.word??null};
+  Object.keys(H.A||{}).forEach(k=>p.sub[k]=1);
+  if(st.st==='reveal'){p.ans={};Object.entries(H.A||{}).forEach(([k,v])=>p.ans[k]={a:v.a,j:v.j?1:0});if(s.k==='final'||s.k==='wager')p.wag=H.W}
+  if(s.k==='wager'||s.k==='final'){p.wsub={};Object.keys(H.W||{}).forEach(k=>p.wsub[k]=1)}
+  return p;
+}
+function save(){LS.set('qf-host',{S,H});}
+if(hot&&hot.snapshot)try{hot.snapshot(()=>({role,me,G,host:role==='host'&&S?{S,H}:null}))}catch(e){}
+let bcT=0;
+function broadcast(){if(!S)return;S.v=Math.max((S.v||0)+1,Date.now());save();if(T)T.sendState(pub());bcT=Date.now();render()}
+function newGame(teams){
+  const codes=[];while(codes.length<3){const c=String(1000+Math.floor(Math.random()*9000));if(!codes.includes(c))codes.push(c)}
+  const g=mode==='mqtt'?(G||rid(6)):'c'+rid(5);
+  G=g;
+  S={g,v:0,i:0,st:'idle',clue:1,buzz:[],out:[],pts:{},dl:0,fdl:0,word:null,
+     teams:teams.map((t,k)=>({n:t.n,p:t.p,s:0,j:0,h:hsh(g+':'+codes[k])}))};
+  H={codes,A:{},W:{},seen:[],log:[]};
+}
+function goStep(i){
+  i=Math.max(0,Math.min(STEPS.length-1,i));
+  Object.assign(S,{i,st:'idle',clue:1,buzz:[],out:[],pts:{},dl:0,fdl:0,word:null});
+  H.A={};if(STEPS[i].k!=='final')H.W=STEPS[i].k==='wager'?{}:H.W;
+  broadcast();
+}
+function openStep(){
+  const s=STEPS[S.i];S.st='open';S.pts={};
+  if(s.dur&&['mc','order','num','final'].includes(s.k)){S.dl=Date.now()+s.dur*1000;H.A={}}
+  if(s.k==='final')H.A={};
+  broadcast();
+}
+function lockStep(){S.st='locked';S.dl=0;broadcast()}
+function addPts(ti,d){S.teams[ti].s+=d;}
+function reveal(){
+  const s=STEPS[S.i];const pts={};
+  if(['mc','order','num','final'].includes(s.k)){
+    for(const [k,v] of Object.entries(H.A)){const ti=+k;let p=0;
+      if(s.k==='mc'&&v.a===s.c)p=10+(v.b||0);
+      if(s.k==='order'&&Array.isArray(v.a))p=v.a.reduce((n,x,pos)=>n+(x===pos?5:0),0);
+      if(s.k==='num'&&Number(String(v.a).trim())===s.c)p=15;
+      if(s.k==='final'){const w=Math.max(0,Math.min(+(H.W[k]||0),Math.max(0,S.teams[ti].s)));p=v.a===s.c?w:-w}
+      if(v.j&&s.k!=='final'&&!S.teams[ti].j){S.teams[ti].j=1;if(p>0)p*=2}
+      pts[ti]=p;addPts(ti,p)}
+    if(s.k==='final')for(const k of Object.keys(H.W))if(!(k in H.A)&&H.W[k]>0){const ti=+k;const w=Math.min(+H.W[k],Math.max(0,S.teams[ti].s));pts[ti]=-w;addPts(ti,-w)}
+  }
+  S.pts=['buzz','clue','field'].includes(s.k)?(S.pts||{}):pts;S.st='reveal';S.dl=0;broadcast();
+}
+function curBuzzer(){return S.buzz.find(t=>!S.out.includes(t))}
+function judge(ok){
+  const s=STEPS[S.i];const ti=curBuzzer();if(ti===undefined)return;
+  if(ok){const p=s.k==='clue'?CLUEPTS[(S.clue||1)-1]:10;addPts(ti,p);S.pts={[ti]:p};S.st='reveal'}
+  else{addPts(ti,-5);S.pts[ti]=(S.pts[ti]||0)-5;S.out.push(ti)}
+  broadcast();
+}
+function handleAct(a){
+  if(!a||!S||typeof a!=='object'||a.g!==S.g)return;
+  if(a.nn&&H.seen.includes(a.nn))return;
+  if(a.nn){H.seen.push(a.nn);if(H.seen.length>300)H.seen=H.seen.slice(-150)}
+  const ti=H.codes.indexOf(String(a.c));if(ti<0)return;
+  if(a.i!==S.i)return;
+  const s=STEPS[S.i];
+  if(a.hello){if(T)T.sendState(pub());return}
+  if(S.st!=='open')return;
+  if((s.k==='buzz'||s.k==='clue')&&a.a==='B'){if(!S.buzz.includes(ti)&&!S.out.includes(ti)){S.buzz.push(ti);broadcast()}return}
+  if(s.k==='wager'){const n=Math.floor(Number(a.a));if(!isFinite(n))return;H.W[ti]=Math.max(0,Math.min(n,Math.max(0,S.teams[ti].s)));broadcast();return}
+  if(['mc','order','num','final'].includes(s.k)){
+    if(S.dl&&Date.now()>S.dl+800)return;
+    let v=a.a;
+    if(s.k==='mc'||s.k==='final'){v=Number(v);if(!(v>=0&&v<s.o.length))return}
+    if(s.k==='order'){if(!Array.isArray(v)||v.length!==s.items.length)return;v=v.map(Number)}
+    if(s.k==='num'){v=String(v).slice(0,8)}
+    const rem=S.dl?Math.max(0,S.dl-Date.now()):0;
+    H.A[ti]={a:v,j:!!a.j&&!S.teams[ti].j&&s.k!=='final',b:s.k==='mc'?Math.round(5*rem/(s.dur*1000)):0};
+    broadcast();
+  }
+}
+let BK=null;
+function gotBk(p){if(role!=='host'||S||!p||typeof p!=='object'||!Array.isArray(p.teams)||p.teams.length!==3||!p.g)return;if(BK&&BK.v>=p.v)return;BK=p;const r=$('#recov');if(r)r.innerHTML=recovHTML()}
+function recovHTML(){if(!BK)return '';const ok=BK.teams.every(t=>t&&typeof t.n==='string');if(!ok)return '';return `<div class="card" style="border-color:var(--sand)"><h3>فيه لعبة شغالة</h3><p>${BK.teams.map((t,k)=>teamChipRaw(k,t.n,t.s)).join(' ')}</p><p class="small mute">تقدر تكمّلها من غير ما النقط والأكواد تضيع.</p><button class="pri big" data-a="recover">كمّل اللعبة دي</button></div>`}
+function teamChipRaw(k,n,sc){return `<span class="chip t${k}"><span class="sw"></span>${esc(n)} <b>${Number(sc)||0}</b></span>`}
+function recover(){const p=BK;if(!p)return;
+  const codes=p.teams.map(t=>{for(let c=1000;c<10000;c++)if(hsh(p.g+':'+c)===t.h)return String(c);return null});
+  if(codes.includes(null)){toast('مقدرتش أرجّع الأكواد');return}
+  G=p.g;const st=p.st==='reveal'?'reveal':(['buzz','clue'].includes((STEPS[p.i]||{}).k)?p.st:'idle');
+  S={g:p.g,v:p.v,i:Math.max(0,Math.min(STEPS.length-1,+p.i||0)),st,clue:p.clue||1,buzz:p.buzz||[],out:p.out||[],pts:p.pts||{},dl:0,fdl:0,word:null,
+     teams:p.teams.map(t=>({n:String(t.n).slice(0,24),p:String(t.p||'').slice(0,80),s:Number(t.s)||0,j:t.j?1:0,h:t.h}))};
+  H={codes,A:{},W:p.wag||{},seen:[],log:[]};try{sessionStorage.setItem('qf-hosting','1')}catch(e){}
+  broadcast();toast('رجعت اللعبة');}
+function hostTick(){
+  if(role!=='host'||!S)return;
+  if(S.st==='open'&&S.dl&&Date.now()>S.dl){lockStep();toast('خلص الوقت');return}
+  if(Date.now()-bcT>3000&&T){T.sendState(pub());bcT=Date.now()}
+}
+
+/* ================= الواجهة ================= */
+function teamChip(ti,extra=''){const t=S.teams[ti];return `<span class="chip t${ti}"><span class="sw"></span>${esc(t.n)}${extra}</span>`}
+function heroHTML(){
+  if(!S)return `<svg class="sky" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><circle cx="330" cy="38" r="16" fill="#fbf3e2" opacity=".9"/><circle cx="337" cy="34" r="14" fill="#123a44"/>${[30,80,140,200,260,60,170,230,300,380].map((x,k)=>`<circle cx="${x}" cy="${12+(k*23)%60}" r="1.4" fill="#fbf3e2"/>`).join('')}</svg><div class="track" style="min-height:190px;display:grid;place-items:center;position:relative"><div style="text-align:center"><h2 style="font-size:40px;color:var(--sand)">قافلة الواحة</h2><p style="margin:6px 0 0">3 قوافل، 7 جولات، وواحة واحدة</p></div></div>`;
+  const mx=Math.max(100,...S.teams.map(t=>t.s));
+  return `<svg class="sky" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><circle cx="40" cy="26" r="12" fill="#fbf3e2" opacity=".85"/><circle cx="46" cy="23" r="11" fill="#123a44"/></svg><div class="track">${S.teams.map((t,k)=>`<div class="lane t${k}"><div class="road"></div><div class="camel" style="--p:${Math.max(0,Math.min(1,t.s/mx)).toFixed(3)}">${CAMEL}<b>${esc(t.n)}${t.j?'':' <span title="الجمل الذهبي متاح">⭐</span>'}</b></div><div class="score">${t.s}</div>${PALM}</div>`).join('')}</div>`;
+}
+function timerHTML(){return `<span class="timer" id="timer"></span>`}
+function remain(){if(!S)return 0;if(role==='host')return S.dl?Math.max(0,S.dl-Date.now()):0;return S.tl?Math.max(0,S.tl-(Date.now()-recvAt)):0}
+function fremain(){if(!S)return 0;if(role==='host')return S.fdl?Math.max(0,S.fdl-Date.now()):0;return S.fdl?Math.max(0,S.fdl-(Date.now()-recvAt)):0}
+function tickTimer(){const e=$('#timer');if(!e||!S)return;const s=STEPS[S.i];let r=S.st==='open'?remain():0;if(s&&s.k==='field')r=fremain();e.textContent=r>0?Math.ceil(r/1000):'';e.classList.toggle('low',r>0&&r<6000)}
+function stepHead(){const s=STEPS[S.i],r=roundOf(S.i);return `<div class="row" style="justify-content:space-between"><span class="tag">${esc(TYPE[s.k])}</span><span class="mute small">${esc(r?r.title:'')}</span>${timerHTML()}</div>`}
+function answerBox(s){return `<div class="ans">الإجابة: <b>${esc(s.a)}</b></div>`}
+function ptsLine(){const e=Object.entries(S.pts||{});if(!e.length)return '';return `<div class="row" style="margin-top:10px">${e.map(([k,v])=>teamChip(+k,` <b>${v>0?'+':''}${v}</b>`)).join('')}</div>`}
+function subLine(){const subs=S.sub?Object.keys(S.sub):Object.keys(H&&H.A||{});return `<div class="row small" style="margin-top:8px"><span class="mute">جاوب:</span>${S.teams.map((t,k)=>`<span class="chip t${k}">${subs.includes(String(k))?'✓':'…'} ${esc(t.n)}</span>`).join('')}</div>`}
+function buzzLine(){if(!S.buzz.length)return '<p class="mute">محدش ضغط لسه…</p>';return `<div class="row" style="margin-top:8px">${S.buzz.map((t,n)=>teamChip(t,` <span class="pill">${n+1}${S.out.includes(t)?' ✗':''}</span>`)).join('')}</div>`}
+
+function questionBody(s,forHost){
+  const open=S.st!=='idle'||forHost||s.k==='field', rev=S.st==='reveal';
+  let h='';
+  if(s.k==='intro')return `<h2 style="font-size:30px;color:var(--sand)">${esc(s.title)}</h2><p class="q" style="font-size:21px;font-weight:600">${esc(s.rules)}</p>${s.joker?`<div class="note">⭐ <b>الجمل الذهبي:</b> كل فريق يقدر يستخدمه مرة واحدة في اللعبة كلها، يضاعف نقاطه في سؤال اختيار أو ترتيب أو لغز. القائد بيفعّله قبل ما يبعت إجابته.</div>`:''}`;
+  if(s.k==='end'){const ord=S.teams.map((t,k)=>k).sort((a,b)=>S.teams[b].s-S.teams[a].s);const hts=[150,110,80];
+    return `<h2 style="font-size:32px;color:var(--sand);text-align:center">وصلت القوافل للواحة</h2><p class="q" style="text-align:center">🏆 ${esc(S.teams[ord[0]].n)}</p><div class="podium">${[ord[1],ord[0],ord[2]].map(k=>`<div class="t${k}" style="height:${hts[ord.indexOf(k)]}px"><b class="tc">${esc(S.teams[k].n)}</b><div style="font:700 26px 'Reem Kufi'">${S.teams[k].s}</div></div>`).join('')}</div><p class="mute" style="text-align:center">تقبل الله منا ومنكم، وكشتة مباركة.</p>`}
+  if(!open)return `<p class="q mute">استنى المضيف يفتح ${esc(TYPE[s.k])}…</p>`;
+  if(s.k==='buzz'||s.k==='mc'||s.k==='num'||s.k==='final')h+=`<p class="q">${esc(s.q)}</p>`;
+  if(s.k==='mc'||s.k==='final')h+=`<div class="grid2">${s.o.map((o,k)=>`<div class="opt chip" style="justify-content:center;min-height:52px;font-size:18px;${rev&&k===s.c?'background:var(--ok);color:#06301c':''}">${esc(o)}</div>`).join('')}</div>`;
+  if(s.k==='order'){h+=`<p class="q">${esc(s.q)}</p><div class="row">${ORDP[S.i].map(x=>`<span class="chip" style="font-size:19px">${esc(s.items[x])}</span>`).join('')}</div>`}
+  if(s.k==='clue'){const n=rev||forHost?3:(S.clue||1);h+=`<p class="q" style="font-size:20px">مين أنا؟</p>${s.clues.slice(0,n).map((c,k)=>`<div class="note" style="${k>=(S.clue||1)?'opacity:.5':''}"><b>دليل ${k+1}${k>=(S.clue||1)?' (لسه مستخبي)':''}:</b> ${esc(c)}</div>`).join('')}<p class="small mute">الدليل الحالي: ${S.clue||1} من 3 = ${CLUEPTS[(S.clue||1)-1]} نقطة</p>`}
+  if(s.k==='field'){h+=`<p class="q">${esc(s.q)}</p><p style="font-size:19px">${esc(s.d)}</p><div class="note">${esc(s.pts)}</div>`;if(forHost&&s.words)h+=`<details data-id="words" ${OPEN.has('words')?'open':''}><summary>كلمات التمثيل (للمضيف بس)</summary><div class="row" style="margin-top:6px">${s.words.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></details>`}
+  if(s.k==='wager')h+=`<p class="q">كل قائد يحدد رهانه من موبايله.</p><div class="row small">${S.teams.map((t,k)=>`<span class="chip t${k}">${(S.wsub&&S.wsub[k])||(forHost&&H.W[k]!==undefined)?'✓ راهن':'… لسه'} ${esc(t.n)}</span>`).join('')}</div>`;
+  if(rev&&s.a)h+=answerBox(s);
+  return h;
+}
+
+function viewStage(){
+  const s=STEPS[S.i];let h=`<div class="card">${stepHead()}${questionBody(s,false)}`;
+  if(['buzz','clue'].includes(s.k)&&S.st!=='idle')h+=buzzLine();
+  if(['mc','order','num','final'].includes(s.k)&&S.st!=='idle'&&S.st!=='reveal')h+=subLine();
+  if(S.st==='reveal'&&S.ans&&['order','num','final','mc'].includes(s.k))h+=`<div style="margin-top:8px">${Object.entries(S.ans).map(([k,v])=>`<div class="small">${teamChip(+k)} ${esc(fmtAns(s,v.a))}${v.j?' ⭐×2':''}${S.wag&&S.wag[k]!==undefined?` <span class="pill">رهان ${S.wag[k]}</span>`:''}</div>`).join('')}</div>`;
+  if(S.st==='reveal')h+=ptsLine();
+  return h+'</div>';
+}
+function fmtAns(s,a){if(s.k==='mc'||s.k==='final')return s.o[a]??'';if(s.k==='order')return (a||[]).map(x=>s.items[x]).join(' ← ');return String(a)}
+
+function leaderStage(){
+  const s=STEPS[S.i];if(me.team<0)return `<div class="card"><h2>الكود مش مظبوط</h2><p>الكود ده مش تبع أي فريق في اللعبة الحالية. اتأكد منه مع المضيف.</p><button class="pri big" data-a="relogin">أدخل كود تاني</button></div>`;
+  const myT=S.teams[me.team];const open=S.st==='open';
+  let h=`<div class="card t${me.team}"><div class="row" style="justify-content:space-between"><span>أنت قائد ${teamChip(me.team)}</span><span class="mute small">نقاطكم: <b class="tc">${myT.s}</b></span></div></div>`;
+  h+=`<div class="card">${stepHead()}${questionBody(s,false)}`;
+  const sent=S.sub&&S.sub[me.team];
+  if(s.k==='buzz'||s.k==='clue'){
+    const pos=S.buzz.indexOf(me.team),isOut=S.out.includes(me.team);
+    if(S.st==='idle')h+='';
+    else if(S.st==='reveal')h+=ptsLine();
+    else{h+=`<button class="buzz" data-a="buzz" ${!open||pos>=0||isOut?'disabled':''}>${isOut?'خرجتوا':pos>=0?'دورك رقم '+(pos+1):'اضغط!'}</button>`;
+      const cur=curBuzzer();if(cur===me.team)h+=`<p class="q tc" style="text-align:center">قول الإجابة بصوت عالي للمضيف!</p>`;h+=buzzLine()}
+  }
+  if(s.k==='mc'||s.k==='final'){
+    if(S.st==='reveal'){h+=ptsLine()}else{
+    h+=`<div class="grid2" style="margin-top:10px">${s.o.map((o,k)=>`<button class="opt ${draft.choice===k?'sel':''}" data-a="choose" data-k="${k}" ${open?'':'disabled'}>${esc(o)}</button>`).join('')}</div>`;
+    h+=jokerBtn(s)+sentLine(sent)}
+  }
+  if(s.k==='order'){
+    if(S.st==='reveal')h+=ptsLine();else{
+    const left=ORDP[S.i].filter(x=>!draft.order.includes(x));
+    h+=`<p class="small mute">اضغط بالترتيب:</p><div class="grid2">${left.map(x=>`<button class="opt" data-a="pick" data-k="${x}" ${open?'':'disabled'}>${esc(s.items[x])}</button>`).join('')}</div><div class="seq">${draft.order.map((x,n)=>`<span>${n+1}. ${esc(s.items[x])}</span>`).join('')}</div><div class="row"><button data-a="oreset" ${open?'':'disabled'}>امسح وابدأ تاني</button><button class="pri" data-a="osend" ${open&&draft.order.length===s.items.length?'':'disabled'} style="flex:1">ابعت الترتيب</button></div>${jokerBtn(s)}${sentLine(sent)}`}
+  }
+  if(s.k==='num'){
+    if(S.st==='reveal')h+=ptsLine();else h+=keypad('nsend','ابعت الإجابة',open)+jokerBtn(s)+sentLine(sent);
+  }
+  if(s.k==='wager'){
+    const mx=Math.max(0,myT.s);const w=S.wsub&&S.wsub[me.team];
+    if(S.st==='open')h+=`<p>رصيدكم ${myT.s}. تقدروا تراهنوا من 0 لحد ${mx}.</p>${keypad('wsend','ثبّت الرهان',true)}${w?'<p class="tc">✓ الرهان وصل للمضيف (تقدر تغيّره لحد ما يقفل)</p>':''}`;
+    else if(S.st!=='idle')h+=`<p class="mute">الرهان اتقفل.</p>`;
+  }
+  if(s.k==='field'&&S.st==='reveal')h+=ptsLine();
+  return h+'</div>';
+}
+function jokerBtn(s){if(s.k==='final'||S.teams[me.team].j)return '';const open=S.st==='open';return `<button style="width:100%;margin-top:10px" class="${draft.joker?'pri':''}" data-a="joker" ${open?'':'disabled'}>${draft.joker?'⭐ الجمل الذهبي مفعّل (×2)':'⭐ استخدم الجمل الذهبي هنا (مرة واحدة في اللعبة)'}</button>`}
+function sentLine(sent){return sent?`<p class="tc" style="text-align:center;margin:8px 0 0">✓ إجابتكم وصلت للمضيف، وتقدروا تغيّروها لحد ما الوقت يخلص</p>`:(S.st==='open'?'<p class="mute small" style="text-align:center;margin:8px 0 0">لسه مبعتوش</p>':'')}
+function keypad(act,label,on){return `<div class="numshow" style="margin-top:10px">${esc(draft.num||' ')}</div><div class="keypad" style="margin-top:8px">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="key" data-k="${n}" ${on?'':'disabled'}>${n}</button>`).join('')}<button data-a="key" data-k="del" ${on?'':'disabled'}>⌫</button><button data-a="key" data-k="0" ${on?'':'disabled'}>0</button><button class="pri" data-a="${act}" ${on&&draft.num!==''?'':'disabled'}>${label}</button></div>`}
+
+function hostStage(){
+  const s=STEPS[S.i];let h=`<div class="card">${stepHead()}<div class="small mute">خطوة ${S.i+1} من ${STEPS.length}</div>${questionBody(s,true)}`;
+  if(s.a&&S.st!=='reveal'&&s.k!=='intro')h+=`<div class="ans" style="opacity:.8">للمضيف بس: <b>${esc(s.a)}</b></div>`;
+  if(['buzz','clue'].includes(s.k)&&S.st!=='idle'){h+=buzzLine();const cur=curBuzzer();
+    if(S.st==='open'&&cur!==undefined)h+=`<div class="card" style="background:var(--bg2)"><p style="margin:0 0 8px">بيجاوب دلوقتي: ${teamChip(cur)} ${s.k==='clue'?`(${CLUEPTS[(S.clue||1)-1]} نقطة)`:'(+10)'}</p><div class="grid2"><button class="okb big" data-a="judge" data-k="1">صح ✓</button><button class="badb big" data-a="judge" data-k="0">غلط ✗ (−5)</button></div></div>`}
+  if(['mc','order','num','final','wager'].includes(s.k)&&S.st!=='idle'){
+    const A=s.k==='wager'?H.W:H.A;
+    h+=`<div style="margin-top:10px">${S.teams.map((t,k)=>{const v=s.k==='wager'?A[k]:A[k]&&A[k].a;const wg=s.k==='final'&&H.W[k]!==undefined?` <span class="pill">رهان ${H.W[k]}</span>`:'';return `<div class="small" style="margin:4px 0">${teamChip(k)} ${v===undefined?'<span class="mute">لسه</span>':esc(s.k==='wager'?v:fmtAns(s,v))}${A[k]&&A[k].j?' ⭐×2':''}${wg}</div>`}).join('')}</div>`}
+  if(s.k==='field'){h+=`<div style="margin-top:10px">${S.teams.map((t,k)=>`<div class="adj">${teamChip(k)}<button data-a="award" data-t="${k}" data-k="20">+20</button><button data-a="award" data-t="${k}" data-k="10">+10</button><button data-a="award" data-t="${k}" data-k="5">+5</button></div>`).join('')}</div>`;
+    if(s.dur)h+=`<button style="width:100%;margin-top:8px" data-a="ftimer">${S.fdl?'إعادة':'ابدأ'} المؤقت (${s.dur} ثانية)</button>`}
+  if(S.st==='reveal')h+=ptsLine();
+  h+='</div>';
+  h+=`<details data-id="adj" ${OPEN.has('adj')?'open':''}><summary>تعديل النقاط يدويًا</summary>${S.teams.map((t,k)=>`<div class="adj">${teamChip(k,` <b>${t.s}</b>`)}<button data-a="award" data-t="${k}" data-k="-5">−5</button><button data-a="award" data-t="${k}" data-k="5">+5</button><button data-a="award" data-t="${k}" data-k="10">+10</button></div>`).join('')}<div class="row" style="margin-top:6px">${S.teams.map((t,k)=>`<button data-a="rjoker" data-t="${k}" class="small">${t.j?'رجّع ⭐ لـ':'شيل ⭐ من '} ${esc(t.n)}</button>`).join('')}</div></details>`;
+  h+=`<details data-id="codes" ${OPEN.has('codes')?'open':''}><summary>أكواد القادة ورابط الدخول</summary>${S.teams.map((t,k)=>`<div class="row" style="margin:6px 0">${teamChip(k)}<span class="code">${H.codes[k]}</span><span class="mute small">${esc(t.p||'')}</span></div>`).join('')}${joinInfo()}</details>`;
+  h+=`<details data-id="jump" ${OPEN.has('jump')?'open':''}><summary>القفز لخطوة</summary><div class="row" style="margin-top:6px">${STEPS.map((x,k)=>x.k==='intro'?`<button data-a="jump" data-k="${k}">${esc(x.title)}</button>`:'').join('')}<button data-a="jump" data-k="${STEPS.length-1}">النهاية</button></div></details>`;
+  h+=`<details data-id="reset" ${OPEN.has('reset')?'open':''}><summary>لعبة جديدة</summary><p class="small">هيمسح النقاط ويعمل أكواد جديدة.</p><button class="badb" data-a="reset">ابدأ لعبة جديدة</button></details>`;
+  return h;
+}
+function joinInfo(){
+  if(mode==='mqtt'){const u=location.origin+location.pathname+'#'+S.g;return `<p class="small" style="margin-top:8px">رابط الشباب (فيه كود اللعبة <b dir="ltr">${esc(S.g)}</b>):</p><div class="row"><input readonly id="joinurl" value="${esc(u)}" dir="ltr"><button data-a="copy">انسخ</button></div>`}
+  if(mode==='claude')return `<p class="small" style="margin-top:8px">ابعت للشباب رابط الصفحة دي نفسها من زرار Share. اللي هيتابع لايف لازم يكون عامل تسجيل دخول في Claude ومضاف من Share.</p>`;
+  return `<p class="small" style="margin-top:8px">مفيش اتصال دلوقتي، فاللعبة شغالة من تليفونك بس: اقرا السؤال واحكم بالأزرار.</p>`;
+}
+function hostBar(){
+  const s=STEPS[S.i];const b=[];
+  const nx=`<button class="pri" data-a="next">التالي ←</button>`;
+  if(s.k==='intro'||s.k==='end'){if(s.k!=='end')b.push(nx)}
+  else if(s.k==='buzz'||s.k==='clue'){
+    if(S.st==='idle')b.push(`<button class="pri" data-a="open">اعرض السؤال</button>`);
+    else if(S.st==='open'){if(s.k==='clue'&&(S.clue||1)<3)b.push(`<button class="hot" data-a="clue">اكشف الدليل ${(S.clue||1)+1}</button>`);b.push(`<button data-a="reveal">اكشف الإجابة</button>`)}
+    else b.push(nx);
+  }
+  else if(['mc','order','num','final'].includes(s.k)){
+    if(S.st==='idle')b.push(`<button class="pri" data-a="open">ابدأ (${s.dur} ث)</button>`);
+    else if(S.st==='open')b.push(`<button class="hot" data-a="lock">اقفل الإجابات</button>`);
+    else if(S.st==='locked')b.push(`<button class="pri" data-a="reveal">اكشف واحسب</button>`);
+    else b.push(nx);
+  }
+  else if(s.k==='wager'){
+    if(S.st==='idle')b.push(`<button class="pri" data-a="open">افتح الرهان</button>`);
+    else if(S.st==='open')b.push(`<button class="hot" data-a="lock">اقفل الرهان</button>`);
+    else b.push(nx);
+  }
+  else if(s.k==='field')b.push(nx);
+  b.unshift(`<button data-a="prev" ${S.i>0?'':'disabled'}>→ السابق</button>`);
+  if(S.st!=='reveal'&&!['intro','end','field'].includes(s.k))b.push(`<button data-a="next">تخطّي</button>`);
+  return b.join('');
+}
+
+function roleScreen(){
+  const hasHost=LS.get('qf-host');
+  let h=`<div class="card"><h2 style="font-size:28px">أهلًا بيك في القافلة</h2><p class="lead">اختار دورك. القائد بس هو اللي بيجاوب ويضغط الجرس، والباقي بيتابع من موبايله.</p></div>`;
+  if(mode==='none')h+=`<div class="note">الصفحة هنا مش قادرة تتصل لايف بالموبايلات التانية. المضيف يقدر يشغّل اللعبة كلها من تليفونه ويقرا الأسئلة ويحكم.</div>`;
+  if(mode==='mqtt'){h+=`<div class="card"><label for="gcode">كود اللعبة</label><input id="gcode" dir="ltr" autocomplete="off" placeholder="مثلًا k7p2qx" value="${esc(G||'')}"></div>`}
+  h+=`<div class="card"><h3>قائد فريق</h3><label for="lcode">الكود اللي إداهولك المضيف (4 أرقام)</label><input id="lcode" inputmode="numeric" autocomplete="off" maxlength="4" dir="ltr"><button class="pri big" style="margin-top:10px" data-a="asleader">ادخل كقائد</button></div>`;
+  h+=`<div class="card"><h3>متابع</h3><p class="mute small">تشوف الأسئلة والنتايج والجرس لايف.</p><button class="big" data-a="aswatch">ادخل أتابع</button></div>`;
+  if(mode!=='claude'||canHost||canHost===null)h+=`<div class="card"><h3>المضيف</h3><p class="mute small">${mode==='claude'&&canHost===null?'جاري التأكد من صلاحية المضيف…':'انت اللي بتدير اللعبة وتحكم.'}</p>${hasHost?`<button class="pri big" data-a="ashostresume">رجوع للعبة الحالية</button><div style="height:8px"></div>`:''}<button class="big" data-a="ashostnew" ${mode==='claude'&&canHost===null?'disabled':''}>${hasHost?'لعبة جديدة':'أنا المضيف، ابدأ لعبة'}</button></div>`;
+  return h;
+}
+function setupScreen(){
+  const def=['قافلة الصقور','قافلة النخيل','قافلة النجوم'];
+  return `<div id="recov">${recovHTML()}</div><div class="card"><h2>تجهيز اللعبة</h2><p class="lead">اكتب أسماء الـ12 (كل اسم في سطر) واضغط «وزّع عشوائي»، أو اكتب كل فريق بنفسك. أول اسم في كل فريق هو القائد.</p><label for="allnames">كل الأسماء</label><textarea id="allnames" rows="5" placeholder="عمر&#10;أحمد&#10;…"></textarea><button style="margin-top:8px;width:100%" data-a="shuffle">وزّع عشوائي على 3 فرق</button></div>
+  ${def.map((d,k)=>`<div class="card t${k}"><label for="tn${k}" class="tc">اسم الفريق ${k+1}</label><input id="tn${k}" value="${d}"><label for="tp${k}">اللاعيبة (القائد الأول)</label><input id="tp${k}" placeholder="مثلًا: أحمد، محمد، يوسف، خالد"></div>`).join('')}
+  <button class="pri big" data-a="create">ابدأ اللعبة واعمل الأكواد</button><p class="small mute">مدة اللعب حوالي 50 دقيقة: 7 جولات و35 سؤال وتحدي.</p>`;
+}
+
+function render(){
+  $('#who').textContent=role==='host'?'المضيف':role==='leader'?'قائد':role==='watch'?'متابع':'';
+  $('#hero').innerHTML=heroHTML();
+  const hb=$('#hostbar');
+  if(!role){$('#main').innerHTML=roleScreen();hb.hidden=true;return}
+  if(role==='host'&&!S){if(!$('#allnames'))$('#main').innerHTML=setupScreen();hb.hidden=true;return}
+  if(!S){$('#main').innerHTML=`<div class="card"><h2>مستنيين المضيف…</h2><p class="mute">${conn===false?'مش قادرين نتصل دلوقتي. اتأكد من النت، والصفحة هتحاول تاني لوحدها.':'أول ما المضيف يبدأ اللعبة هتظهر هنا لوحدها.'}</p>${role==='leader'?'':''}<button data-a="back">رجوع</button></div>`;hb.hidden=true;return}
+  if(role==='host'){$('#main').innerHTML=hostStage();hb.hidden=false;$('#hostbtns').innerHTML=hostBar()}
+  else{$('#main').innerHTML=role==='leader'?leaderStage():viewStage();hb.hidden=true}
+  tickTimer();
+}
+
+/* ================= الأحداث ================= */
+let nn=0;
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.id){d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)}},true);
+function sendAct(a){if(!T||!S)return;T.sendAct(Object.assign({g:S.g,c:me.code,i:S.i,nn:rid(6)+(nn++),t:Date.now()},a))}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k;
+  const s=S&&STEPS[S.i];
+  switch(a){
+   case 'asleader':{const c=($('#lcode').value||'').trim();if(!/^\d{4}$/.test(c)){toast('الكود 4 أرقام');return}
+     if(mode==='mqtt'&&!await pickGame())return;me.code=c;role='leader';LS.set('qf-me',{role,code:c,g:G});await connectAs();render();break}
+   case 'aswatch':{if(mode==='mqtt'&&!await pickGame())return;role='watch';LS.set('qf-me',{role,g:G});await connectAs();render();break}
+   case 'ashostnew':{role='host';S=null;H=null;BK=null;LS.del('qf-host');if(mode==='mqtt'){const v=(($('#gcode')||{}).value||'').trim().toLowerCase();G=/^[a-z0-9]{4,10}$/.test(v)?v:rid(6);await connectAs()}render();break}
+   case 'ashostresume':{const d=LS.get('qf-host');if(d){S=d.S;H=d.H;G=S.g;role='host';await connectAs();broadcast()}break}
+   case 'shuffle':{const ns=($('#allnames').value||'').split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);if(ns.length<3){toast('اكتب الأسماء الأول');return}
+     for(let i=ns.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ns[i],ns[j]]=[ns[j],ns[i]]}
+     const g=[[],[],[]];ns.forEach((n,x)=>g[x%3].push(n));g.forEach((l,x)=>$('#tp'+x).value=l.join('، '));toast('اتوزعوا. أول اسم هو القائد');break}
+   case 'create':{const teams=[0,1,2].map(x=>({n:($('#tn'+x).value||'فريق '+(x+1)).trim().slice(0,24),p:($('#tp'+x).value||'').trim().slice(0,80)}));newGame(teams);await connectAs();broadcast();break}
+   case 'next':goStep(S.i+1);break;
+   case 'prev':goStep(S.i-1);break;
+   case 'jump':goStep(+k);break;
+   case 'open':openStep();break;
+   case 'lock':lockStep();break;
+   case 'reveal':reveal();break;
+   case 'clue':S.clue=Math.min(3,(S.clue||1)+1);broadcast();break;
+   case 'judge':judge(k==='1');break;
+   case 'award':addPts(+b.dataset.t,+k);S.pts=Object.assign({},S.pts,{[b.dataset.t]:((S.pts||{})[b.dataset.t]||0)+(+k)});broadcast();toast('اتعدلت النقاط');break;
+   case 'rjoker':{const t=S.teams[+b.dataset.t];t.j=t.j?0:1;broadcast();break}
+   case 'ftimer':S.fdl=Date.now()+s.dur*1000;broadcast();break;
+   case 'recover':recover();break;
+   case 'reset':LS.del('qf-host');S=null;H=null;if(mode==='mqtt')G=rid(6);render();break;
+   case 'copy':{const u=$('#joinurl');try{await navigator.clipboard.writeText(u.value);toast('اتنسخ')}catch(err){u.select();toast('انسخه من الخانة')}break}
+   case 'buzz':sendAct({a:'B'});toast('اتضغط!');break;
+   case 'choose':draft.choice=+k;sendAct({a:+k,j:draft.joker});render();break;
+   case 'joker':draft.joker=!draft.joker;if(s.k==='mc'||s.k==='final'){if(draft.choice!==null)sendAct({a:draft.choice,j:draft.joker})}else if(s.k==='num'&&draft.sent)sendAct({a:draft.num,j:draft.joker});else if(s.k==='order'&&draft.order.length===s.items.length&&draft.sent)sendAct({a:draft.order,j:draft.joker});render();break;
+   case 'pick':if(!draft.order.includes(+k))draft.order.push(+k);render();break;
+   case 'oreset':draft.order=[];draft.sent=false;render();break;
+   case 'osend':sendAct({a:draft.order,j:draft.joker});draft.sent=true;toast('اتبعت');break;
+   case 'key':if(k==='del')draft.num=draft.num.slice(0,-1);else if(draft.num.length<6)draft.num+=k;render();break;
+   case 'nsend':sendAct({a:draft.num,j:draft.joker});draft.sent=true;toast('اتبعت');break;
+   case 'wsend':sendAct({a:Number(draft.num)});toast('اتبعت الرهان');break;
+   case 'relogin':case 'back':role=null;LS.del('qf-me');render();break;
+  }
+});
+async function pickGame(){const v=(($('#gcode')||{}).value||G||'').trim().toLowerCase();if(!/^[a-z0-9]{4,10}$/.test(v)){toast('اكتب كود اللعبة');return false}G=v;try{history.replaceState(null,'','#'+G)}catch(e){}return true}
+
+/* ================= الاتصال ================= */
+async function connectAs(){
+  if(mode==='claude'){if(!T)return;return}
+  if(mode==='mqtt'){
+    if(T&&T.g===G&&T.asHost===(role==='host'))return;
+    try{T=await mqttTransport(G,role==='host');T.g=G;T.asHost=role==='host';wire()}catch(e){setConn(false);toast('مش قادر يحمّل الاتصال')}
+  }
+}
+function wire(){
+  T.onState(gotState);
+  T.onAct(a=>{if(role==='host')handleAct(a)});
+  T.onJoin(()=>{if(role==='host'&&S)T.sendState(pub())});
+  if(T.onBk)T.onBk(gotBk);
+}
+async function boot(hd){
+  hd=hd||{};
+  if(window.__QF_TEST_T){T=window.__QF_TEST_T;mode='test';canHost=true;wire();setConn(true)}
+  else if(window.claude&&window.claude.use){mode='claude';render();T=await claudeTransport();if(T){wire()}else{mode='none';canHost=true;setConn(false)}}
+  else{mode='mqtt';const h=(location.hash||'').slice(1).toLowerCase();if(/^[a-z0-9]{4,10}$/.test(h))G=h}
+  const m=LS.get('qf-me')||(hd.role&&hd.role!=='host'?{role:hd.role,code:hd.me&&hd.me.code,g:hd.G}:null);
+  if(hd.host&&hd.host.S&&!LS.get('qf-host'))LS.set('qf-host',hd.host);
+  const hostResume=hd.role==='host'&&hd.host;
+  if(m&&(mode!=='mqtt'||!G||m.g===G)){
+    if(m.role==='leader'){me.code=m.code;role='leader'}else if(m.role==='watch')role='watch';
+    if(m.g&&!G)G=m.g;
+    if(role)await connectAs();
+  }
+  if(!role){const d=LS.get('qf-host');if(d&&d.S&&(mode!=='mqtt'||!G||d.S.g===G)&&(sessionStorageHost()||hostResume)){S=d.S;H=d.H;G=S.g;role='host';await connectAs();broadcast()}}
+  render();
+  setInterval(()=>{tickTimer();hostTick()},250);
+  setInterval(()=>{if(role==='leader'&&S&&T)sendAct({hello:1})},15000);
+}
+function sessionStorageHost(){try{return sessionStorage.getItem('qf-hosting')==='1'}catch(e){return false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="create"],[data-a="ashostresume"]');if(b){try{sessionStorage.setItem('qf-hosting','1')}catch(err){}}},true);
+if(hot&&hot.ready)hot.ready(d=>boot(d));else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
